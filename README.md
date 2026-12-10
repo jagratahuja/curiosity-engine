@@ -1,56 +1,30 @@
 # Curiosity Engine
 
-A React and TypeScript app that serves up curiosity prompts across science, history, technology, space, and random facts; and lets users jump straight into exploring each topic.
+A small discovery app that turns a spare minute into a research question. It serves prompts about science, history, technology and other topics from a collection bundled with the app.
 
-## Live Demo
+[Open Curiosity Engine](https://curiosity-jagratahuja.vercel.app/)
 
-https://curiosity-jagratahuja.vercel.app/
+## How it works
 
-## Features
+The browser shuffles the prompt collection using Fisher–Yates and draws from the remaining pool. It saves the current prompt, draw count and remaining pool in local storage. **Learn More** turns the current prompt into a Google search. **Reset Curiosities** starts a fresh pass through the collection.
 
-- 100 hand-picked curiosity prompts across 5 categories
-- Pool-drain rotation, no repeats until all 100 have been seen
-- Surprise Me action for a new question
-- Learn More action that opens a Google search in a new tab
-- Counter tracking how many curiosities you've explored
-- Exhaustion state when all 100 are explored, with a reset flow
-- Full session persistence via localStorage, picks up where you left off on refresh
-- Neon dark UI with glassmorphism and animated atmospheric effects
+[`src/App.tsx`](src/App.tsx) holds the prompt data, shuffle and UI state. The app uses React, TypeScript, Vite, Tailwind CSS and Lucide icons. Prompts are bundled at build time.
 
-## How It Works
+## Run locally
 
-1. Open the app.
-2. Click Surprise Me to reveal your first curiosity prompt.
-3. Click Learn More to search the topic in a new tab.
-4. Keep clicking Surprise Me — questions are drawn without repeats until all 100 are exhausted.
-5. Once all 100 are explored, use the Reset button to start fresh.
-6. Your progress is saved automatically and restored on refresh.
+Use Node.js 18 or later and npm. Run these commands from the repository root.
 
-## Project Structure
-
-```
-curiosity-generator
-|-- index.html
-|-- package.json
-|-- src/
-|   |-- App.tsx
-|   |-- index.css
-|   `-- main.tsx
-`-- README.md
+```bash
+npm ci
+npm run dev
 ```
 
-## Tech Stack
+Open the address Vite prints. Use `npm run build` for a production build and `npm run typecheck` to check the TypeScript project.
 
-- React 18
-- TypeScript
-- Vite
-- Tailwind CSS
-- Lucide React
+## Status and limitations
 
-## Author
+This is a working browser project with a finite prompt collection. Progress belongs to the current browser, and the app delegates research to an external search engine. Topic filters and a separate prompt data file would make the collection easier to browse and maintain.
 
-Jagrat Ahuja
+## Author and license
 
-GitHub: https://github.com/jagratahuja
-
-Portfolio: https://jagratahuja.vercel.app/
+Jagrat Ahuja. [MIT license](LICENSE).
