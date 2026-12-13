@@ -12,7 +12,7 @@ The browser shuffles the prompt collection using Fisher–Yates and draws from t
 
 ## Run locally
 
-Use Node.js 18 or later and npm. Run these commands from the repository root.
+Use Node.js 24 and npm 11. Run these commands from the repository root.
 
 ```bash
 npm ci
